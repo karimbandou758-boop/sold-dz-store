@@ -151,8 +151,24 @@
     };
   }
 
-  // Load Store Config from Backend
+  // Load Store Config from Backend (and ensure WhatsApp/links work on static hosts too)
   async function loadStoreConfig() {
+    const isLocalBackend = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const applyWhatsApp = (num) => {
+      const link = $('#footerWhatsappLink');
+      if (!link || !num) return;
+      const cleanWa = String(num).replace(/\D/g, '');
+      link.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent('مرحباً، أود الاستفسار عن التشكيلة الشتوية — SOLD DZ')}`;
+    };
+
+    applyWhatsApp(state.config.whatsappNumber || '213561232801');
+
+    if (!isLocalBackend) {
+      const mLink = $('.merchant-portal-link');
+      if (mLink) mLink.hidden = true;
+      return;
+    }
+
     try {
       const res = await fetch('/api/store-config');
       if (!res.ok) return;
@@ -172,8 +188,7 @@
         $('#announcementText').textContent = cfg.announcement;
       }
       if (cfg.whatsappNumber) {
-        const cleanWa = String(cfg.whatsappNumber).replace(/\D/g, '');
-        $('#footerWhatsappLink').href = `https://wa.me/${cleanWa}?text=${encodeURIComponent('مرحباً، أود الاستفسار عن التشكيلة الشتوية')}`;
+        applyWhatsApp(cfg.whatsappNumber);
       }
     } catch {
       // Static fallback works smoothly with defaults
@@ -1209,7 +1224,9 @@
       container.innerHTML = `<p>جاري البحث...</p>`;
 
       let orders = [];
+      const isLocalBackend = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
       try {
+        if (!isLocalBackend) throw new Error('STATIC_HOST');
         const res = await fetch(`/api/orders/track?q=${encodeURIComponent(q)}`);
         const contentType = res.headers.get('content-type') || '';
         if (!res.ok || !contentType.includes('application/json')) {
