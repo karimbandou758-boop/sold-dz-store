@@ -1,3 +1,4 @@
+window.SOLD_DZ_SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxrWCJ0gj47DKIkpkK7iXBNS13Z8H5tqXRCxWZN375ywSFyBi4qXaYBoHtMQuh-QNwMyg/exec';
 window.STORE_CATALOG = {
   categories: [
     { id: 'all', label: 'جميع الموديلات' },
