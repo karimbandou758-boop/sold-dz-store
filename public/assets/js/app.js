@@ -836,7 +836,81 @@
       }
     });
 
-    select.addEventListener('change', updateInvoice);
+    const communeSelect = $('#orderCommuneSelect');
+    const communeInput = $('#orderCommune');
+    const feePill = $('#wilayaFeePill');
+
+    function populateCommunes(code) {
+      if (!code) {
+        communeSelect.disabled = true;
+        communeSelect.innerHTML = `<option value="">-- اختر الولاية أولاً --</option>`;
+        communeInput.value = '';
+        communeInput.hidden = true;
+        if (feePill) feePill.hidden = true;
+        return;
+      }
+      const w = CATALOG.wilayas.find((x) => x.code === code);
+      if (w && feePill) {
+        feePill.textContent = `🚚 التوصيل: ${w.home} دج للمنزل · ${w.desk} دج للمكتب`;
+        feePill.hidden = false;
+      }
+      const list = (window.DZ_COMMUNES && window.DZ_COMMUNES[code]) || [];
+      if (list.length === 0) {
+        communeSelect.disabled = true;
+        communeSelect.innerHTML = `<option value="__other__">اكتب بلديتك يدوياً</option>`;
+        communeInput.hidden = false;
+        communeInput.value = '';
+        return;
+      }
+      communeSelect.disabled = false;
+      communeSelect.innerHTML =
+        `<option value="">-- اختر بلديتك (${list.length} بلدية) --</option>` +
+        list.map((c) => `<option value="${c}">${c}</option>`).join('') +
+        `<option value="__other__">أخرى / كتابة العنوان يدوياً...</option>`;
+      communeInput.hidden = true;
+      communeInput.value = '';
+    }
+
+    select.addEventListener('change', () => {
+      populateCommunes(select.value);
+      updateInvoice();
+    });
+
+    communeSelect.addEventListener('change', () => {
+      if (communeSelect.value === '__other__') {
+        communeInput.hidden = false;
+        communeInput.required = true;
+        communeInput.value = '';
+        communeInput.focus();
+      } else {
+        communeInput.hidden = true;
+        communeInput.required = false;
+        communeInput.value = communeSelect.value;
+      }
+    });
+
+    // Subtle boutique scroll-reveal animation
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('reveal-in');
+              obs.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      $$('.product-card, .craft-card, .review-card, .trust-item, .faq-item').forEach((el) => {
+        el.classList.add('reveal');
+        obs.observe(el);
+      });
+    }
+
+    $('#codOrderForm').addEventListener('reset', () => {
+      setTimeout(() => populateCommunes(''), 0);
+    });
     $$('input[name="deliveryType"]').forEach((radio) => {
       radio.addEventListener('change', () => {
         const val = $('input[name="deliveryType"]:checked').value;

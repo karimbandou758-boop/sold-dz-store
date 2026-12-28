@@ -432,11 +432,15 @@
                   <select id="orderWilaya" name="wilayaCode" required>
                     <option value="">-- اختر ولايتك --</option>
                   </select>
+                  <small class="wilaya-fee-pill" id="wilayaFeePill" hidden></small>
                 </div>
 
                 <div class="input-field">
-                  <label for="orderCommune">البلدية أو العنوان الدقيق <span class="req">*</span></label>
-                  <input type="text" id="orderCommune" name="commune" placeholder="مثال: باب الزوار / وسط المدينة" required />
+                  <label for="orderCommuneSelect">البلدية <span class="req">*</span></label>
+                  <select id="orderCommuneSelect" disabled required>
+                    <option value="">-- اختر الولاية أولاً --</option>
+                  </select>
+                  <input type="text" id="orderCommune" name="commune" placeholder="اكتب اسم البلدية أو الحي" hidden style="margin-top:0.45rem;" />
                 </div>
               </div>
 
@@ -700,6 +704,7 @@
   <div class="toast-msg" id="toastMsg" role="status" hidden></div>
 
   <script src="assets/js/catalog-data.js"></script>
+  <script src="assets/js/communes-data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
