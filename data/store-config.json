@@ -1,0 +1,31 @@
+{
+  "storeName": "SOLD DZ",
+  "storeBrandEn": "BOUTIQUE · BOUMERDES",
+  "tagline": "وصلت التشكيلة الشتوية • 1,500 دج فقط للقطعة",
+  "announcement": "وصلت التشكيلة الشتوية والكمية محدودة • 1,500 دج للقطعة • التوصيل 600 دج للمنزل / 450 دج للمكتب (والولايات البعيدة 800 / 600 دج)",
+  "whatsappNumber": "213561232801",
+  "displayPhone": "0561 23 28 01",
+  "supportEmail": "contact@solddz.com",
+  "instagramHandle": "SOLD DZ",
+  "city": "بومرداس، الجزائر",
+  "freeShippingMinItems": 3,
+  "bundleDiscounts": {
+    "twoItemsPercent": 10,
+    "threePlusPercent": 15
+  },
+  "productPrices": {
+    "loro-crest": { "price": 1500, "oldPrice": 2200, "inStock": true },
+    "royal-crown": { "price": 1500, "oldPrice": 2200, "inStock": true },
+    "emerald-minimal": { "price": 1500, "oldPrice": 2200, "inStock": true },
+    "monogram-jacquard": { "price": 1500, "oldPrice": 2200, "inStock": true },
+    "fleece-winter": { "price": 1500, "oldPrice": 2200, "inStock": true },
+    "essential-hoodie": { "price": 1500, "oldPrice": 2200, "inStock": true }
+  },
+  "integrations": {
+    "metaPixelId": "",
+    "tiktokPixelId": "",
+    "googleSheetWebhook": "",
+    "telegramBotToken": "",
+    "telegramChatId": ""
+  }
+}

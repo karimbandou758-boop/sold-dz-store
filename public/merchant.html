@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLD DZ | بوابة التاجر</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141413'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23DFC99B' font-family='Georgia,serif' font-weight='bold' font-size='26'%3EM%C3%89%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #181816;
+      --muted: #66635b;
+      --emerald: #1b4332;
+      --gold: #b68d40;
+      --danger: #b42828;
+      --border: rgba(24, 24, 22, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: #141413;
+      color: #f7f5f0;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .topbar h1 { margin: 0; font-size: 1.15rem; }
+    .topbar-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-primary { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn-gold { background: var(--gold); color: #141413; border-color: var(--gold); }
+    .btn-light { background: #fff; color: var(--ink); }
+    .container { width: min(1280px, 100% - 2rem); margin: 1.5rem auto 3rem; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #141413; color: #fff; border-color: #141413; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+    .stat-card span { display: block; font-size: 0.84rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.55rem; font-weight: 800; color: var(--emerald); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .toolbar input[type="search"] {
+      width: 300px;
+      max-width: 100%;
+    }
+    .toolbar input, .toolbar select {
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      padding: 0.78rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+    th { background: #f2efe9; font-weight: 800; white-space: nowrap; }
+    .status-select {
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .wa-mini {
+      display: inline-block;
+      margin-top: 0.25rem;
+      padding: 0.18rem 0.5rem;
+      background: #e7f6ec;
+      color: #167a3e;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .del-btn {
+      background: transparent;
+      border: 1px solid rgba(180, 40, 40, 0.25);
+      color: var(--danger);
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.75rem; }
+    .field label { font-size: 0.86rem; font-weight: 700; }
+    .field input {
+      padding: 0.62rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    .price-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .price-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      background: #faf8f5;
+    }
+    .price-box h4 { margin: 0 0 0.6rem; font-size: 0.9rem; }
+    .notice {
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      background: #e7f6ec;
+      color: var(--emerald);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 900px) {
+      .stats-row, .form-grid, .price-edit-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>SOLD DZ — بوابة التاجر وإدارة الطلبات</h1>
+    <div class="topbar-actions">
+      <a href="/api/orders/export/csv" class="btn btn-gold" id="exportCsvBtn">تصدير الطلبات CSV (Excel / Yalidine)</a>
+      <a href="/" class="btn btn-light">العودة إلى المتجر</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="orders">الطلبات الواردة</button>
+      <button type="button" class="tab-btn" data-tab="settings">تعديل الأسعار وإعدادات المتجر</button>
+    </div>
+
+    <!-- Orders Tab -->
+    <section id="tabOrders">
+      <div class="stats-row">
+        <div class="stat-card"><span>إجمالي الطلبات</span><strong id="statTotal">0</strong></div>
+        <div class="stat-card"><span>طلبات جديدة (للتأكيد)</span><strong id="statNew">0</strong></div>
+        <div class="stat-card"><span>مؤكدة / قيد التوصيل</span><strong id="statActive">0</strong></div>
+        <div class="stat-card"><span>إجمالي المبيعات المتوقعة</span><strong id="statRevenue">0 دج</strong></div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <input type="search" id="searchOrderInput" placeholder="بحث بالاسم، الهاتف، الولاية أو الرقم..." />
+            <select id="statusFilterSelect">
+              <option value="all">جميع الحالات</option>
+              <option value="new">جديد</option>
+              <option value="confirmed">مؤكد</option>
+              <option value="shipping">قيد التوصيل</option>
+              <option value="delivered">تم التسليم</option>
+              <option value="cancelled">ملغى</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-light" id="refreshOrdersBtn">تحديث القائمة</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>الزبون والهاتف</th>
+                <th>الولاية والعنوان</th>
+                <th>المنتجات والمقاسات</th>
+                <th>الإجمالي</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="7" style="text-align:center;">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section id="tabSettings" hidden>
+      <div class="panel">
+        <div class="notice" id="settingsSavedBanner" hidden>✓ تم حفظ إعدادات المتجر وتحديث المتجر بنجاح!</div>
+        <form id="merchantConfigForm">
+          <h3>معلومات المتجر والتواصل</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cfgStoreName">اسم المتجر (بالعربية)</label>
+              <input type="text" id="cfgStoreName" />
+            </div>
+            <div class="field">
+              <label for="cfgStoreEn">اسم البراند (بالإنجليزية)</label>
+              <input type="text" id="cfgStoreEn" />
+            </div>
+            <div class="field">
+              <label for="cfgWhatsapp">رقم الواتساب (بالصيغة الدولية مثل 213550000000)</label>
+              <input type="text" id="cfgWhatsapp" dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="cfgAnnouncement">نص شريط الإعلانات العلوي</label>
+              <input type="text" id="cfgAnnouncement" />
+            </div>
+            <div class="field">
+              <label for="cfgDisc2">خصم قطعتين (%)</label>
+              <input type="number" id="cfgDisc2" min="0" max="50" />
+            </div>
+            <div class="field">
+              <label for="cfgDisc3">خصم 3 قطع فأكثر (%)</label>
+              <input type="number" id="cfgDisc3" min="0" max="50" />
+            </div>
+          </div>
+
+          <h3 style="margin-top:1.5rem;">أسعار المنتجات (بالدينار الجزائري دج)</h3>
+          <div class="price-edit-grid" id="priceEditGrid"></div>
+
+          <h3 style="margin-top:1.5rem;">الربط والتنبيهات الفورية (اختياري)</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cfgSheetWebhook">رابط Google Sheets Apps Script Webhook (مزامنة فورية تلقائية)</label>
+              <input type="url" id="cfgSheetWebhook" dir="ltr" placeholder="https://script.google.com/macros/s/..." />
+              <small style="color:#665c4e;font-size:0.78rem;display:block;margin-top:0.25rem;">
+                انسخ الكود من ملف <code>google-sheets-script.js</code> في المشروع → Google Sheets → Extensions → Apps Script → Deploy (Web app / Anyone) ثم الصق الرابط هنا.
+              </small>
+            </div>
+            <div class="field">
+              <label for="cfgMetaPixel">معرف Meta Pixel ID (فيسبوك/إنستغرام)</label>
+              <input type="text" id="cfgMetaPixel" dir="ltr" placeholder="123456789012345" />
+            </div>
+            <div class="field">
+              <label for="cfgTgToken">Telegram Bot Token (لإشعارات الطلبات الفورية)</label>
+              <input type="text" id="cfgTgToken" dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="cfgTgChat">Telegram Chat ID</label>
+              <input type="text" id="cfgTgChat" dir="ltr" />
+            </div>
+          </div>
+
+          <div style="margin-top:1.25rem;">
+            <button type="submit" class="btn btn-primary" style="padding:0.75rem 1.8rem;font-size:1rem;">حفظ جميع التعديلات</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/catalog-data.js"></script>
+  <script src="/assets/js/merchant.js"></script>
+</body>
+</html>

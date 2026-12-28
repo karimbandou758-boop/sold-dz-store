@@ -1,0 +1,33 @@
+[
+  {
+    "orderId": "EL-2612-8256",
+    "createdAt": "2026-12-28T00:39:44.070Z",
+    "status": "new",
+    "fullName": "Bandou Karim",
+    "phone": "+213561232801",
+    "wilayaCode": "35",
+    "wilayaName": "بومرداس",
+    "commune": "شعبة العامر",
+    "deliveryType": "home",
+    "items": [
+      {
+        "productId": "monogram-jacquard",
+        "productName": "بلوفر الجاكار المنقوش ثلاثي الأبعاد",
+        "variantId": "navy",
+        "colorName": "كحلي منقوش",
+        "image": "/assets/images/products/jacquard-navy.jpg",
+        "size": "L",
+        "unitPrice": 4400,
+        "qty": 1,
+        "lineTotal": 4400
+      }
+    ],
+    "totalItems": 1,
+    "subtotal": 4400,
+    "discount": 0,
+    "shippingFee": 500,
+    "total": 4900,
+    "notes": "",
+    "merchantNote": ""
+  }
+]
