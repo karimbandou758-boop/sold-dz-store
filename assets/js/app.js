@@ -1022,13 +1022,15 @@
       <div style="font-size:1.05rem;color:var(--accent-emerald);margin-top:0.35rem;"><strong>المجموع عند الاستلام: ${formatDzd(order.total)}</strong></div>
     `;
 
-    const waPhone = String(state.config.whatsappNumber || '213550000000').replace(/\D/g, '');
+    const waPhone = String(state.config.whatsappNumber || '213561232801').replace(/\D/g, '');
     const waText = [
-      `السلام عليكم، قمت بتأكيد طلب جديد #${order.orderId}:`,
+      `السلام عليكم، طلب جديد من متجر SOLD DZ #${order.orderId}:`,
       `الاسم: ${order.fullName}`,
+      `الهاتف: ${order.phone}`,
       `الولاية: ${order.wilayaCode} - ${order.wilayaName} (${order.commune})`,
+      `التوصيل: ${order.deliveryType === 'desk' ? 'للمكتب (Stop Desk)' : 'للمنزل'}`,
       `المنتجات: ${order.items.map((i) => `${i.productName} [${i.colorName}/${i.size}] ×${i.qty}`).join(' + ')}`,
-      `المجموع: ${formatDzd(order.total)}`
+      `المجموع عند الاستلام: ${formatDzd(order.total)}`
     ].join('\n');
 
     $('#confirmWhatsappBtn').href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`;
