@@ -926,54 +926,73 @@
     btn.querySelector('span').textContent = 'جاري تسجيل طلبك...';
 
     let createdOrder = null;
-    try {
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        throw new Error('STATIC_HOST');
+    const isLocalBackend = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const sheetUrl = (state.config.integrations && state.config.integrations.googleSheetWebhook) || window.SOLD_DZ_SHEET_WEBHOOK || '';
+
+    async function sendOrderToSheet(order) {
+      if (!sheetUrl) return;
+      const productsSummary = (order.items || [])
+        .map((it) => `${it.productName} [${it.colorName} - ${it.size}] ×${it.qty}`)
+        .join(' | ');
+      try {
+        await fetch(sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            ...order,
+            createdAtLocal: new Date(order.createdAt).toLocaleString('ar-DZ', { timeZone: 'Africa/Algiers' }),
+            productsSummary,
+            deliveryTypeLabel: order.deliveryType === 'desk' ? 'للمكتب (Stop Desk)' : 'للمنزل'
+          })
+        });
+      } catch {
+        // Ignore network/CORS opaque errors
       }
-      const data = await res.json();
-      if (!res.ok) {
-        const apiErr = new Error(data.error || 'تعذر تسجيل الطلب على الخادم، يرجى المحاولة مجدداً.');
-        apiErr.isApiError = true;
-        throw apiErr;
-      }
-      createdOrder = data.order;
-    } catch (err) {
-      if (err.isApiError) {
-        errorBox.textContent = err.message;
-        errorBox.hidden = false;
-        btn.disabled = false;
-        btn.querySelector('span').textContent = 'تأكيد الطلب الآن — الدفع عند الاستلام';
-        return;
-      }
-      // Static hosting (GitHub Pages) or offline fallback
+    }
+
+    if (!isLocalBackend && sheetUrl) {
       createdOrder = {
         ...payload,
         orderId: `SD-${Math.floor(100000 + Math.random() * 900000)}`,
         createdAt: new Date().toISOString(),
         status: 'new'
       };
-      const sheetUrl = (state.config.integrations && state.config.integrations.googleSheetWebhook) || window.SOLD_DZ_SHEET_WEBHOOK || '';
-      if (sheetUrl) {
-        const productsSummary = (createdOrder.items || [])
-          .map((it) => `${it.productName} [${it.colorName} - ${it.size}] ×${it.qty}`)
-          .join(' | ');
-        fetch(sheetUrl, {
+      await sendOrderToSheet(createdOrder);
+    } else {
+      try {
+        const res = await fetch('/api/orders', {
           method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            ...createdOrder,
-            createdAtLocal: new Date(createdOrder.createdAt).toLocaleString('ar-DZ', { timeZone: 'Africa/Algiers' }),
-            productsSummary,
-            deliveryTypeLabel: createdOrder.deliveryType === 'desk' ? 'للمكتب (Stop Desk)' : 'للمنزل'
-          })
-        }).catch(() => {});
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          throw new Error('STATIC_HOST');
+        }
+        const data = await res.json();
+        if (!res.ok) {
+          const apiErr = new Error(data.error || 'تعذر تسجيل الطلب على الخادم، يرجى المحاولة مجدداً.');
+          apiErr.isApiError = true;
+          throw apiErr;
+        }
+        createdOrder = data.order;
+      } catch (err) {
+        if (err.isApiError) {
+          errorBox.textContent = err.message;
+          errorBox.hidden = false;
+          btn.disabled = false;
+          btn.querySelector('span').textContent = 'تأكيد الطلب الآن — الدفع عند الاستلام';
+          return;
+        }
+        createdOrder = {
+          ...payload,
+          orderId: `SD-${Math.floor(100000 + Math.random() * 900000)}`,
+          createdAt: new Date().toISOString(),
+          status: 'new'
+        };
+        await sendOrderToSheet(createdOrder);
       }
     }
 

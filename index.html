@@ -664,18 +664,19 @@
     <div class="modal-card confirmation-card">
       <button type="button" class="modal-close" id="closeConfirmBtn" aria-label="إغلاق">×</button>
       <div class="confirm-icon">✓</div>
-      <h3>تم تسجيل طلبك بنجاح!</h3>
-      <p class="confirm-lead">شكراً لثقتك بـ <strong id="confirmStoreName">SOLD DZ</strong>. رقم طلبك المرجعي هو:</p>
-      <div class="confirm-id-box" id="confirmOrderId">EL-2612-0000</div>
+      <h3>تم إرسال طلبك بنجاح!</h3>
+      <p class="confirm-lead">وصل طلبك مباشرة إلى فريق <strong id="confirmStoreName">SOLD DZ</strong> وسنتصل بك هاتفياً للتأكيد قبل الإرسال. رقم طلبك:</p>
+      <div class="confirm-id-box" id="confirmOrderId">SD-000000</div>
 
       <div class="confirm-summary" id="confirmSummaryBox"></div>
 
       <div class="confirm-actions">
-        <a href="#" class="btn-whatsapp" id="confirmWhatsappBtn" target="_blank" rel="noopener">
-          تأكيد فوري عبر واتساب
-        </a>
+        <button type="button" class="btn-primary" id="confirmDoneBtn" onclick="document.getElementById('confirmationModal').hidden=true;document.body.style.overflow='';">ممتاز — العودة للمتجر</button>
         <button type="button" class="btn-secondary" id="confirmPrintBtn">طباعة وصل الطلب</button>
       </div>
+      <p style="margin-top:0.85rem;font-size:0.84rem;color:var(--ink-muted);">
+        لديك استفسار؟ <a href="#" id="confirmWhatsappBtn" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--ink-secondary);font-weight:600;">تواصل عبر واتساب (اختياري)</a>
+      </p>
     </div>
   </div>
 
