@@ -7,12 +7,13 @@ window.STORE_CATALOG = {
     { id: 'fleece', label: 'الشتوي المبطن بالفرو' },
     { id: 'hoodie', label: 'الهودي الكلاسيكي' }
   ],
-  sizes: ['M', 'L', 'XL', 'XXL'],
+  sizes: ['M', 'L', 'XL', 'XXL', 'XXXL'],
   sizeSpecs: [
     { size: 'M', weight: '55 - 68 كغ', height: '165 - 175 سم', chest: '52 سم', length: '68 سم', sleeve: '62 سم' },
     { size: 'L', weight: '69 - 80 كغ', height: '172 - 182 سم', chest: '55 سم', length: '71 سم', sleeve: '64 سم' },
     { size: 'XL', weight: '81 - 94 كغ', height: '176 - 188 سم', chest: '58 سم', length: '73 سم', sleeve: '66 سم' },
-    { size: 'XXL', weight: '95 - 110 كغ', height: '180 - 195 سم', chest: '61 سم', length: '75 سم', sleeve: '68 سم' }
+    { size: 'XXL', weight: '95 - 109 كغ', height: '180 - 195 سم', chest: '61 سم', length: '75 سم', sleeve: '68 سم' },
+    { size: 'XXXL', weight: '110 - 125 كغ', height: '184 - 200 سم', chest: '64 سم', length: '77 سم', sleeve: '70 سم' }
   ],
   products: [
     {

@@ -2371,3 +2371,67 @@ section[id] {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* 6-Color Hero Strip, Color Count Chip & XXXL Size Layout */
+.hero-thumbs-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .hero-thumbs-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hero-thumb {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hero-thumb:hover {
+  transform: translateY(-2px);
+}
+
+.hero-thumb.active {
+  box-shadow: 0 0 0 2px var(--accent-gold), 0 8px 18px rgba(34, 28, 20, 0.14);
+}
+
+.color-count-chip {
+  position: absolute;
+  bottom: 0.7rem;
+  right: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(22, 20, 17, 0.78);
+  color: var(--accent-gold-light);
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.swatch-btn.active {
+  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent-gold);
+  transform: scale(1.12);
+}
+
+.swatch-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-size-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.card-size-pill {
+  min-width: 38px;
+  padding-inline: 0.48rem;
+}
+
+.product-media img,
+#heroShowcaseImg {
+  transition: opacity 0.28s ease, transform 0.45s ease;
+}
