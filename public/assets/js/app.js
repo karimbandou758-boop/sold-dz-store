@@ -288,13 +288,19 @@
           )
           .join('');
 
+        const colorCountBadge =
+          prod.variants.length > 1
+            ? `<span class="color-count-chip">${prod.variants.length} ألوان</span>`
+            : '';
+
         return `
         <article class="product-card" data-product-id="${prod.id}">
           <div class="product-media" data-action="quickview" data-prod="${prod.id}">
-            <img src="${variant.image}" alt="${prod.name} - ${variant.name}" />
+            <img src="${variant.image}" alt="${prod.name} - ${variant.name}" loading="lazy" />
             <span class="product-badge ${prod.badgeType}">${prod.badge}</span>
             <span class="discount-chip">-${savePct}%</span>
-            <button type="button" class="quick-view-hover" data-action="quickview" data-prod="${prod.id}">معاينة التفاصيل والألوان</button>
+            ${colorCountBadge}
+            <button type="button" class="quick-view-hover" data-action="quickview" data-prod="${prod.id}">معاينة كل الألوان والتفاصيل</button>
           </div>
 
           <div class="product-body">
@@ -470,10 +476,11 @@
       if (w <= 67 && h <= 175) score = 0; // M
       else if (w <= 79 && h <= 182) score = 1; // L
       else if (w <= 93 && h <= 189) score = 2; // XL
-      else score = 3; // XXL
+      else if (w <= 109 && h <= 195) score = 3; // XXL
+      else score = 4; // XXXL
 
-      if (state.fitPref === 'relaxed' && score < 3) score += 1;
-      const size = CATALOG.sizes[score];
+      if (state.fitPref === 'relaxed' && score < 4) score += 1;
+      const size = CATALOG.sizes[score] || 'XXXL';
       state.recommendedSize = size;
 
       $('#recommendedSizeLabel').textContent = size;
