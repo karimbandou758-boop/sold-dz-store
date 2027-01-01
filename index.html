@@ -12,11 +12,33 @@
   <meta property="og:url" content="https://karimbandou758-boop.github.io/sold-dz-store/" />
   <meta property="og:image" content="https://karimbandou758-boop.github.io/sold-dz-store/assets/images/products/loro-black.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#161411" />
+  <link rel="canonical" href="https://karimbandou758-boop.github.io/sold-dz-store/" />
   <link rel="icon" type="image/svg+xml" href="assets/images/sold-dz-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "SOLD DZ",
+    "url": "https://karimbandou758-boop.github.io/sold-dz-store/",
+    "image": "https://karimbandou758-boop.github.io/sold-dz-store/assets/images/products/loro-black.jpg",
+    "description": "متجر جزائري للأزياء الرجالية الشتوية الراقية — 1,500 دج للقطعة مع توصيل 58 ولاية والدفع عند الاستلام.",
+    "telephone": "+213561232801",
+    "priceRange": "1500 DZD",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Boumerdes",
+      "addressCountry": "DZ"
+    },
+    "currenciesAccepted": "DZD",
+    "paymentAccepted": "Cash on Delivery"
+  }
+  </script>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -33,6 +55,7 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1054107704412093&ev=PageView&noscript=1" alt="" /></noscript>
   <!-- Top Announcement Bar -->
   <div class="announcement-bar" id="announcementBar">
@@ -222,7 +245,7 @@
       <div class="container">
         <div class="section-header-row">
           <div>
-            <span class="section-kicker">COLLECTION 2026</span>
+            <span class="section-kicker">WINTER 26/27</span>
             <h2>التشكيلة الشتوية الكاملة</h2>
             <p>اختر اللون مباشرة من الدوائر اللونية لمعاينة الصور الحقيقية لكل قطعة قبل الطلب.</p>
           </div>
@@ -388,6 +411,15 @@
 
               <div class="builder-block">
                 <label class="block-title">4. اختر العرض التوفيري (الكمية):</label>
+                <div class="bundle-progress" id="bundleProgress">
+                  <div class="bundle-progress-top">
+                    <span id="bundleProgressLabel">اختر قطعتين لخصم 10% أو 3 قطع لتوصيل مجاني وخصم 15%</span>
+                    <strong id="bundleProgressBadge">1 / 3</strong>
+                  </div>
+                  <div class="bundle-progress-track">
+                    <div class="bundle-progress-fill" id="bundleProgressFill" style="width: 33%"></div>
+                  </div>
+                </div>
                 <div class="bundle-tiers" id="bundleTiers">
                   <button type="button" class="tier-card active" data-qty="1">
                     <div class="tier-top">
@@ -395,6 +427,7 @@
                       <span class="tier-badge">السعر العادي</span>
                     </div>
                     <span class="tier-sub" id="tier1Price">1,500 دج</span>
+                    <small class="tier-unit" id="tier1Unit">1,500 دج / قطعة</small>
                   </button>
 
                   <button type="button" class="tier-card" data-qty="2">
@@ -402,7 +435,8 @@
                       <strong>قطعتان (×2)</strong>
                       <span class="tier-badge save">تخفيض 10%</span>
                     </div>
-                    <span class="tier-sub" id="tier2Price">7,560 دج</span>
+                    <span class="tier-sub" id="tier2Price">2,700 دج</span>
+                    <small class="tier-unit" id="tier2Unit">1,350 دج / قطعة</small>
                   </button>
 
                   <button type="button" class="tier-card featured" data-qty="3">
@@ -410,7 +444,8 @@
                       <strong>3 قطع (باقة VIP)</strong>
                       <span class="tier-badge vip">خصم 15% + توصيل مجاني</span>
                     </div>
-                    <span class="tier-sub" id="tier3Price">10,710 دج</span>
+                    <span class="tier-sub" id="tier3Price">3,825 دج</span>
+                    <small class="tier-unit" id="tier3Unit">1,275 دج / قطعة + شحن مجاني</small>
                   </button>
                 </div>
 
@@ -539,9 +574,9 @@
     <section class="reviews-section section-pad" id="reviews">
       <div class="container">
         <div class="section-header-center">
-          <span class="section-kicker">VERIFIED CLIENTS</span>
+          <span class="section-kicker">CLIENT REVIEWS</span>
           <h2>ثقة زبائننا عبر ولايات الوطن</h2>
-          <p>تقييمات حقيقية بعد المعاينة والاستلام على أرض الواقع.</p>
+          <p>انطباعات الزبائن بعد المعاينة والاستلام على أرض الواقع.</p>
         </div>
 
         <div class="reviews-grid" id="reviewsGrid">
@@ -591,15 +626,19 @@
       <div class="footer-links">
         <h4>خدمة الزبائن</h4>
         <button type="button" class="footer-link-btn" id="footerTrackBtn">تتبع حالة الطلب</button>
-        <a href="#" id="footerWhatsappLink" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-        <a href="/merchant" class="merchant-portal-link">بوابة التاجر وإدارة الطلبات</a>
+        <a href="https://wa.me/213561232801?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D9%83%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D8%AA%D9%88%D9%8A%D8%A9%20%E2%80%94%20SOLD%20DZ" id="footerWhatsappLink" target="_blank" rel="noopener">تواصل عبر واتساب</a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 <span id="copyrightStoreName">SOLD DZ</span> — جميع الحقوق محفوظة</span>
+      <span>© 2027 <span id="copyrightStoreName">SOLD DZ</span> — جميع الحقوق محفوظة</span>
       <span>الدفع عند الاستلام · 58 ولاية جزائرية</span>
     </div>
   </footer>
+
+  <!-- Subtle Floating WhatsApp Help Button -->
+  <a href="https://wa.me/213561232801?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D9%83%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D8%AA%D9%88%D9%8A%D8%A9%20%E2%80%94%20SOLD%20DZ" class="floating-wa" id="floatingWhatsappBtn" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" title="تواصل معنا عبر واتساب">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.92 11.92 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.06 21.84h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.87 9.87 0 0 1-1.51-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c-.01 5.45-4.45 9.88-9.94 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
 
   <!-- Mobile Sticky Bottom CTA -->
   <div class="mobile-sticky-bar" id="mobileStickyBar">
@@ -694,19 +733,25 @@
     <div class="modal-card confirmation-card">
       <button type="button" class="modal-close" id="closeConfirmBtn" aria-label="إغلاق">×</button>
       <div class="confirm-icon">✓</div>
-      <h3>تم إرسال طلبك بنجاح!</h3>
-      <p class="confirm-lead">وصل طلبك مباشرة إلى فريق <strong id="confirmStoreName">SOLD DZ</strong> وسنتصل بك هاتفياً للتأكيد قبل الإرسال. رقم طلبك:</p>
-      <div class="confirm-id-box" id="confirmOrderId">SD-000000</div>
+      <h3 id="confirmHeading">تم إرسال طلبك بنجاح!</h3>
+      <p class="confirm-lead" id="confirmLeadText">وصل طلبك مباشرة إلى فريق <strong id="confirmStoreName">SOLD DZ</strong> وسنتصل بك هاتفياً للتأكيد قبل الإرسال. رقم طلبك:</p>
+      <div class="confirm-id-wrap">
+        <div class="confirm-id-box" id="confirmOrderId">SD-000000</div>
+        <button type="button" class="copy-id-btn" id="copyOrderIdBtn" aria-label="نسخ رقم الطلب">نسخ</button>
+      </div>
+      <div class="confirm-offline-note" id="confirmOfflineNote" hidden>
+        ⚠ الاتصال بالإنترنت كان ضعيفاً أثناء الإرسال. تم حفظ طلبك هنا بأمان — اضغط زر واتساب بالأسفل لتأكيد وصول طلبك فوراً!
+      </div>
 
       <div class="confirm-summary" id="confirmSummaryBox"></div>
 
       <div class="confirm-actions">
-        <button type="button" class="btn-primary" id="confirmDoneBtn" onclick="document.getElementById('confirmationModal').hidden=true;document.body.style.overflow='';">ممتاز — العودة للمتجر</button>
+        <button type="button" class="btn-primary" id="confirmDoneBtn">ممتاز — العودة للمتجر</button>
         <button type="button" class="btn-secondary" id="confirmPrintBtn">طباعة وصل الطلب</button>
       </div>
-      <p style="margin-top:0.85rem;font-size:0.84rem;color:var(--ink-muted);">
-        لديك استفسار؟ <a href="#" id="confirmWhatsappBtn" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--ink-secondary);font-weight:600;">تواصل عبر واتساب (اختياري)</a>
-      </p>
+      <a href="#" id="confirmWhatsappBtn" class="confirm-wa-cta" target="_blank" rel="noopener">
+        إرسال نسخة من الطلب عبر واتساب (للتأكيد الأسرع أو الاستفسار)
+      </a>
     </div>
   </div>
 
@@ -722,6 +767,7 @@
         <button type="submit" class="btn-primary">بحث</button>
       </form>
 
+      <div id="recentLocalOrders" class="track-recent" hidden></div>
       <div id="trackResultContainer" class="track-results"></div>
     </div>
   </div>

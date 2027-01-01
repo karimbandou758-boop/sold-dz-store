@@ -90,6 +90,46 @@
     updateCartUI();
   }
 
+  function trackPixel(event, data = {}) {
+    if (typeof window.fbq === 'function') {
+      try {
+        window.fbq('track', event, data);
+      } catch {
+        // ignore ad-blocker errors
+      }
+    }
+  }
+
+  function syncBodyScroll() {
+    const anyOpen = ['#quickViewModal', '#cartDrawerBackdrop', '#confirmationModal', '#trackModal'].some((sel) => {
+      const el = $(sel);
+      return el && !el.hidden;
+    });
+    document.body.style.overflow = anyOpen ? 'hidden' : '';
+  }
+
+  function openModal(sel) {
+    const el = $(sel);
+    if (!el) return;
+    el.hidden = false;
+    syncBodyScroll();
+  }
+
+  function closeModal(sel) {
+    const el = $(sel);
+    if (!el) return;
+    el.hidden = true;
+    syncBodyScroll();
+  }
+
+  function closeAllModals() {
+    ['#quickViewModal', '#cartDrawerBackdrop', '#confirmationModal', '#trackModal'].forEach((sel) => {
+      const el = $(sel);
+      if (el) el.hidden = true;
+    });
+    syncBodyScroll();
+  }
+
   function addToCart(productId, variantId, size, qty = 1) {
     const prod = getProduct(productId);
     const variant = getVariant(prod, variantId);
@@ -110,6 +150,13 @@
         qty
       });
     }
+    trackPixel('AddToCart', {
+      content_ids: [prod.id],
+      content_name: prod.name,
+      content_type: 'product',
+      value: Number(prod.price) * Number(qty),
+      currency: 'DZD'
+    });
     saveCart();
   }
 
@@ -155,17 +202,18 @@
   async function loadStoreConfig() {
     const isLocalBackend = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const applyWhatsApp = (num) => {
-      const link = $('#footerWhatsappLink');
-      if (!link || !num) return;
+      if (!num) return;
       const cleanWa = String(num).replace(/\D/g, '');
-      link.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent('مرحباً، أود الاستفسار عن التشكيلة الشتوية — SOLD DZ')}`;
+      const url = `https://wa.me/${cleanWa}?text=${encodeURIComponent('مرحباً، أود الاستفسار عن التشكيلة الشتوية — SOLD DZ')}`;
+      const link = $('#footerWhatsappLink');
+      const floatBtn = $('#floatingWhatsappBtn');
+      if (link) link.href = url;
+      if (floatBtn) floatBtn.href = url;
     };
 
     applyWhatsApp(state.config.whatsappNumber || '213561232801');
 
     if (!isLocalBackend) {
-      const mLink = $('.merchant-portal-link');
-      if (mLink) mLink.hidden = true;
       return;
     }
 
@@ -377,7 +425,15 @@
   function openQuickView(productId, variantId, size = 'L') {
     state.quickView = { productId, variantId, size };
     renderQuickView();
-    $('#quickViewModal').hidden = false;
+    const prod = getProduct(productId);
+    trackPixel('ViewContent', {
+      content_ids: [prod.id],
+      content_name: prod.name,
+      content_type: 'product',
+      value: Number(prod.price),
+      currency: 'DZD'
+    });
+    openModal('#quickViewModal');
   }
 
   function renderQuickView() {
@@ -420,9 +476,9 @@
   }
 
   function initQuickViewEvents() {
-    $('#closeQuickViewBtn').addEventListener('click', () => ($('#quickViewModal').hidden = true));
+    $('#closeQuickViewBtn').addEventListener('click', () => closeModal('#quickViewModal'));
     $('#quickViewModal').addEventListener('click', (e) => {
-      if (e.target === $('#quickViewModal')) $('#quickViewModal').hidden = true;
+      if (e.target === $('#quickViewModal')) closeModal('#quickViewModal');
     });
 
     $('#qvThumbs').addEventListener('click', (e) => {
@@ -448,13 +504,13 @@
 
     $('#qvOrderNowBtn').addEventListener('click', () => {
       selectInBuilder(state.quickView.productId, state.quickView.variantId, state.quickView.size);
-      $('#quickViewModal').hidden = true;
+      closeModal('#quickViewModal');
       document.getElementById('order-now').scrollIntoView({ behavior: 'smooth' });
     });
 
     $('#qvAddToCartBtn').addEventListener('click', () => {
       addToCart(state.quickView.productId, state.quickView.variantId, state.quickView.size, 1);
-      $('#quickViewModal').hidden = true;
+      closeModal('#quickViewModal');
       showToast('تمت إضافة القطعة إلى السلة');
       openCartDrawer();
     });
@@ -524,11 +580,11 @@
 
   // Cart Drawer UI
   function openCartDrawer() {
-    $('#cartDrawerBackdrop').hidden = false;
+    openModal('#cartDrawerBackdrop');
   }
 
   function closeCartDrawer() {
-    $('#cartDrawerBackdrop').hidden = true;
+    closeModal('#cartDrawerBackdrop');
   }
 
   function updateCartUI() {
@@ -620,6 +676,12 @@
     $('#drawerProceedBtn').addEventListener('click', () => {
       closeCartDrawer();
       setCheckoutMode('cart');
+      const calc = computeDiscountAndShipping(state.cart, '', 'home');
+      trackPixel('InitiateCheckout', {
+        value: Number(calc.subtotal - calc.discount),
+        currency: 'DZD',
+        num_items: Number(calc.totalQty)
+      });
       document.getElementById('order-now').scrollIntoView({ behavior: 'smooth' });
     });
   }
@@ -680,10 +742,37 @@
 
     const d2 = Number(state.config.bundleDiscounts?.twoItemsPercent) || 10;
     const d3 = Number(state.config.bundleDiscounts?.threePlusPercent) || 15;
+    const p2Total = Math.round(prod.price * 2 * (1 - d2 / 100));
+    const p3Total = Math.round(prod.price * 3 * (1 - d3 / 100));
 
     $('#tier1Price').textContent = formatDzd(prod.price);
-    $('#tier2Price').textContent = formatDzd(Math.round(prod.price * 2 * (1 - d2 / 100)));
-    $('#tier3Price').textContent = formatDzd(Math.round(prod.price * 3 * (1 - d3 / 100)));
+    $('#tier2Price').textContent = formatDzd(p2Total);
+    $('#tier3Price').textContent = formatDzd(p3Total);
+
+    const t1u = $('#tier1Unit');
+    const t2u = $('#tier2Unit');
+    const t3u = $('#tier3Unit');
+    if (t1u) t1u.textContent = `${formatDzd(prod.price)} / قطعة`;
+    if (t2u) t2u.textContent = `${formatDzd(Math.round(p2Total / 2))} / قطعة`;
+    if (t3u) t3u.textContent = `${formatDzd(Math.round(p3Total / 3))} / قطعة + شحن مجاني`;
+
+    const bp = $('#bundleProgress');
+    const bpLabel = $('#bundleProgressLabel');
+    const bpBadge = $('#bundleProgressBadge');
+    const bpFill = $('#bundleProgressFill');
+    if (bp && bpLabel && bpBadge && bpFill) {
+      const q = Math.min(3, Number(state.builder.qty) || 1);
+      bpBadge.textContent = `${q} / 3`;
+      bpFill.style.width = `${Math.round((q / 3) * 100)}%`;
+      bp.classList.toggle('vip-unlocked', q >= 3);
+      if (q === 1) {
+        bpLabel.textContent = `اختر قطعتين لخصم ${d2}% أو 3 قطع لتوصيل مجاني وخصم ${d3}%`;
+      } else if (q === 2) {
+        bpLabel.textContent = `تم تفعيل خصم ${d2}%! أضف قطعة ثالثة لفتح التوصيل المجاني وخصم ${d3}%`;
+      } else {
+        bpLabel.textContent = `✓ باقة VIP مفعلة: خصم ${d3}% + توصيل مجاني 100% لجميع الولايات!`;
+      }
+    }
 
     $$('#bundleTiers .tier-card').forEach((card) => {
       card.classList.toggle('active', Number(card.dataset.qty) === state.builder.qty);
@@ -1022,19 +1111,22 @@
     btn.querySelector('span').textContent = 'جاري تسجيل طلبك...';
 
     let createdOrder = null;
+    let sheetSent = true;
     const isLocalBackend = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const sheetUrl = (state.config.integrations && state.config.integrations.googleSheetWebhook) || window.SOLD_DZ_SHEET_WEBHOOK || '';
 
-    async function sendOrderToSheet(order) {
-      if (!sheetUrl) return;
+    async function postToSheetOnce(order) {
       const productsSummary = (order.items || [])
         .map((it) => `${it.productName} [${it.colorName} - ${it.size}] ×${it.qty}`)
         .join(' | ');
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
       try {
         await fetch(sheetUrl, {
           method: 'POST',
           mode: 'no-cors',
           keepalive: true,
+          signal: controller ? controller.signal : undefined,
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             ...order,
@@ -1043,9 +1135,21 @@
             deliveryTypeLabel: order.deliveryType === 'desk' ? 'للمكتب (Stop Desk)' : 'للمنزل'
           })
         });
+        return true;
       } catch {
-        // Ignore network/CORS opaque errors
+        return false;
+      } finally {
+        if (timer) clearTimeout(timer);
       }
+    }
+
+    async function sendOrderToSheet(order) {
+      if (!sheetUrl) return false;
+      if (navigator.onLine === false) return false;
+      const ok1 = await postToSheetOnce(order);
+      if (ok1) return true;
+      await new Promise((r) => setTimeout(r, 600));
+      return await postToSheetOnce(order);
     }
 
     if (!isLocalBackend && sheetUrl) {
@@ -1055,7 +1159,7 @@
         createdAt: new Date().toISOString(),
         status: 'new'
       };
-      await sendOrderToSheet(createdOrder);
+      sheetSent = await sendOrderToSheet(createdOrder);
     } else {
       try {
         const res = await fetch('/api/orders', {
@@ -1074,6 +1178,7 @@
           throw apiErr;
         }
         createdOrder = data.order;
+        sheetSent = true;
       } catch (err) {
         if (err.isApiError) {
           errorBox.textContent = err.message;
@@ -1088,9 +1193,11 @@
           createdAt: new Date().toISOString(),
           status: 'new'
         };
-        await sendOrderToSheet(createdOrder);
+        sheetSent = await sendOrderToSheet(createdOrder);
       }
     }
+
+    createdOrder.synced = sheetSent;
 
     // Store copy locally for quick client tracking
     try {
@@ -1114,11 +1221,26 @@
     $('#phoneHint').className = 'field-hint';
     updateInvoice();
 
-    showOrderConfirmation(createdOrder);
+    showOrderConfirmation(createdOrder, sheetSent);
   }
 
-  function showOrderConfirmation(order) {
+  function showOrderConfirmation(order, sheetSent = true) {
     $('#confirmOrderId').textContent = order.orderId;
+
+    const offlineNote = $('#confirmOfflineNote');
+    const waCta = $('#confirmWhatsappBtn');
+    const heading = $('#confirmHeading');
+    const lead = $('#confirmLeadText');
+    if (offlineNote) offlineNote.hidden = Boolean(sheetSent);
+    if (waCta) waCta.classList.toggle('urgent', !sheetSent);
+    if (heading) {
+      heading.textContent = sheetSent ? 'تم إرسال طلبك بنجاح!' : 'تم حفظ طلبك — يرجى التأكيد عبر واتساب';
+    }
+    if (lead) {
+      lead.innerHTML = sheetSent
+        ? `وصل طلبك مباشرة إلى فريق <strong id="confirmStoreName">${state.config.storeName || 'SOLD DZ'}</strong> وسنتصل بك هاتفياً للتأكيد قبل الإرسال. رقم طلبك:`
+        : `بسبب ضعف الاتصال، يرجى الضغط على زر واتساب بالأسفل لضمان وصول طلبك فوراً. رقم طلبك:`;
+    }
 
     const itemsHtml = order.items
       .map(
@@ -1148,15 +1270,15 @@
       `المجموع عند الاستلام: ${formatDzd(order.total)}`
     ].join('\n');
 
-    $('#confirmWhatsappBtn').href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`;
-    if (typeof window.fbq === 'function') {
-      window.fbq('track', 'Purchase', {
-        value: Number(order.total) || 0,
-        currency: 'DZD',
-        num_items: Number(order.totalItems) || 1
-      });
+    if (waCta) {
+      waCta.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`;
     }
-    $('#confirmationModal').hidden = false;
+    trackPixel('Purchase', {
+      value: Number(order.total) || 0,
+      currency: 'DZD',
+      num_items: Number(order.totalItems) || 1
+    });
+    openModal('#confirmationModal');
   }
 
   // Reviews & FAQ
@@ -1199,7 +1321,7 @@
     });
   }
 
-  // Order Tracking Modal
+  // Order Tracking Modal & Global Polish
   function initTrackingAndModals() {
     const STATUS_LABELS = {
       new: 'جديد — بانتظار التأكيد الهاتفي',
@@ -1209,19 +1331,92 @@
       cancelled: 'ملغى'
     };
 
-    const openTrack = () => ($('#trackModal').hidden = false);
+    function getLocalOrders() {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_LOCAL_ORDERS_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderRecentOrders() {
+      const box = $('#recentLocalOrders');
+      if (!box) return;
+      const list = getLocalOrders().slice(0, 4);
+      if (list.length === 0) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      box.innerHTML =
+        `<span class="track-recent-label">طلباتك الأخيرة على هذا الجهاز:</span>` +
+        `<div class="track-recent-list">` +
+        list
+          .map(
+            (o) =>
+              `<button type="button" class="track-recent-chip" data-track-id="${o.orderId}">${o.orderId}</button>`
+          )
+          .join('') +
+        `</div>`;
+    }
+
+    const openTrack = () => {
+      renderRecentOrders();
+      openModal('#trackModal');
+    };
     $('#openTrackBtn').addEventListener('click', openTrack);
     $('#footerTrackBtn').addEventListener('click', openTrack);
-    $('#closeTrackBtn').addEventListener('click', () => ($('#trackModal').hidden = true));
+    $('#closeTrackBtn').addEventListener('click', () => closeModal('#trackModal'));
     $('#trackModal').addEventListener('click', (e) => {
-      if (e.target === $('#trackModal')) $('#trackModal').hidden = true;
+      if (e.target === $('#trackModal')) closeModal('#trackModal');
     });
 
-    $('#closeConfirmBtn').addEventListener('click', () => ($('#confirmationModal').hidden = true));
+    const recentBox = $('#recentLocalOrders');
+    if (recentBox) {
+      recentBox.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-track-id]');
+        if (!chip) return;
+        $('#trackQueryInput').value = chip.dataset.trackId;
+        $('#trackForm').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      });
+    }
+
+    $('#closeConfirmBtn').addEventListener('click', () => closeModal('#confirmationModal'));
+    const doneBtn = $('#confirmDoneBtn');
+    if (doneBtn) doneBtn.addEventListener('click', () => closeModal('#confirmationModal'));
     $('#confirmationModal').addEventListener('click', (e) => {
-      if (e.target === $('#confirmationModal')) $('#confirmationModal').hidden = true;
+      if (e.target === $('#confirmationModal')) closeModal('#confirmationModal');
     });
     $('#confirmPrintBtn').addEventListener('click', () => window.print());
+
+    const copyBtn = $('#copyOrderIdBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const idText = $('#confirmOrderId')?.textContent?.trim() || '';
+        if (!idText) return;
+        try {
+          await navigator.clipboard.writeText(idText);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = idText;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+          } catch {}
+          document.body.removeChild(ta);
+        }
+        copyBtn.textContent = 'تم النسخ ✓';
+        showToast(`تم نسخ رقم الطلب: ${idText}`);
+        setTimeout(() => (copyBtn.textContent = 'نسخ'), 2200);
+      });
+    }
+
+    // Close modals/drawers on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
 
     $('#trackForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1242,8 +1437,7 @@
         const data = await res.json();
         orders = data.orders || [];
       } catch {
-        // Fallback to local orders
-        const local = JSON.parse(localStorage.getItem(STORAGE_LOCAL_ORDERS_KEY) || '[]');
+        const local = getLocalOrders();
         orders = local.filter(
           (o) =>
             o.orderId.toLowerCase() === q.toLowerCase() ||
@@ -1252,7 +1446,13 @@
       }
 
       if (orders.length === 0) {
-        container.innerHTML = `<p style="color:var(--accent-danger);">لم يتم العثور على طلب مطابق لهذا الرقم.</p>`;
+        const waPhone = String(state.config.whatsappNumber || '213561232801').replace(/\D/g, '');
+        const waQueryUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(`مرحباً، أريد الاستفسار عن حالة طلبي رقم / هاتف: ${q}`)}`;
+        container.innerHTML = `
+          <div class="track-empty-box">
+            <p>لم نجد هذا الطلب في سجل هذا المتصفح (قد تكون طلبت من هاتف آخر أو مسحت ذاكرة المتصفح).</p>
+            <a href="${waQueryUrl}" target="_blank" rel="noopener" class="track-wa-help">استفسر عن طلبك فوراً عبر واتساب ←</a>
+          </div>`;
         return;
       }
 
@@ -1278,6 +1478,55 @@
     );
   }
 
+  function initScrollPolish() {
+    const bar = $('#scrollProgressBar');
+    const floatWa = $('#floatingWhatsappBtn');
+    const updateBar = () => {
+      const y = window.scrollY;
+      if (bar) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        bar.style.width = `${pct}%`;
+      }
+      if (floatWa) {
+        floatWa.classList.toggle('visible', y > 220);
+      }
+    };
+    window.addEventListener('scroll', updateBar, { passive: true });
+    updateBar();
+
+    // Scroll-spy for header links
+    if ('IntersectionObserver' in window) {
+      const navLinks = {};
+      $$('.main-nav a[href^="#"]').forEach((a) => {
+        navLinks[a.getAttribute('href').slice(1)] = a;
+      });
+      const sections = Object.keys(navLinks)
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              Object.values(navLinks).forEach((l) => l.classList.remove('active-nav-link'));
+              if (navLinks[en.target.id]) navLinks[en.target.id].classList.add('active-nav-link');
+            }
+          });
+        },
+        { rootMargin: '-28% 0px -60% 0px', threshold: 0 }
+      );
+      sections.forEach((s) => spy.observe(s));
+    }
+
+    // Safety: immediately reveal elements already visible on load
+    $$('.reveal').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60) {
+        el.classList.add('reveal-in');
+      }
+    });
+  }
+
   // Bootstrap Application
   async function init() {
     loadCart();
@@ -1291,6 +1540,7 @@
     initCheckoutStudio();
     initReviewsAndFaq();
     initTrackingAndModals();
+    initScrollPolish();
     updateCartUI();
   }
 
