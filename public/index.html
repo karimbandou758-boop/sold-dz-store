@@ -107,7 +107,7 @@
       <a href="#craftsmanship">جودة الأقمشة</a>
       <a href="#sizing">دليل المقاسات الذكي</a>
       <a href="#order-now">الطلب السريع</a>
-      <a href="#reviews">آراء الزبائن</a>
+      <a href="#reviews">ضماناتنا</a>
       <a href="#faq">الأسئلة الشائعة</a>
     </div>
   </header>
@@ -493,7 +493,7 @@
                   <select id="orderWilaya" name="wilayaCode" required>
                     <option value="">-- اختر ولايتك --</option>
                   </select>
-                  <small class="wilaya-fee-pill" id="wilayaFeePill" hidden></small>
+                  <small class="wilaya-fee-pill" id="wilayaFeePill">🚚 اختر الولاية لعرض سعر التوصيل</small>
                 </div>
 
                 <div class="input-field">
@@ -570,17 +570,31 @@
       </div>
     </section>
 
-    <!-- Customer Reviews -->
+    <!-- Our Promise — honest guarantees, no invented reviews -->
     <section class="reviews-section section-pad" id="reviews">
       <div class="container">
         <div class="section-header-center">
-          <span class="section-kicker">CLIENT REVIEWS</span>
-          <h2>ثقة زبائننا عبر ولايات الوطن</h2>
-          <p>انطباعات الزبائن بعد المعاينة والاستلام على أرض الواقع.</p>
+          <span class="section-kicker">OUR PROMISE</span>
+          <h2>اطلب بثقة: ضمانات حقيقية</h2>
+          <p>هذه هي ضماناتنا لك في كل طلب — بلا مبالغة وبلا أرقام مخترعة.</p>
         </div>
 
-        <div class="reviews-grid" id="reviewsGrid">
-          <!-- Populated dynamically -->
+        <div class="reviews-grid reviews-grid--three">
+          <article class="review-card">
+            <span class="trust-mark">✓</span>
+            <h3>معاينة قبل الدفع</h3>
+            <p class="review-text">افحص القطعة كاملة — القماش والتطريز والمقاس — أمام الموزع قبل دفع أي مبلغ.</p>
+          </article>
+          <article class="review-card">
+            <span class="trust-mark">✓</span>
+            <h3>الدفع عند الاستلام</h3>
+            <p class="review-text">لا تدفع ديناراً واحداً إلا بعد استلام طردك باليد.</p>
+          </article>
+          <article class="review-card">
+            <span class="trust-mark">✓</span>
+            <h3>توصيل 58 ولاية</h3>
+            <p class="review-text">نوصل طلبك إلى جميع الولايات، للمنزل أو لمكتب التوصيل.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -596,6 +610,21 @@
 
         <div class="faq-list" id="faqList">
           <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Exchange & Returns Policy -->
+    <section class="policy-section section-pad" id="exchange-policy">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-kicker">EXCHANGE &amp; RETURNS</span>
+          <h2>الاستبدال والإرجاع</h2>
+        </div>
+        <div class="policy-card">
+          <p>✓ يمكنك معاينة القطعة وفحصها كاملة — جودة القماش والتطريز — أمام الموزع قبل دفع أي مبلغ.</p>
+          <p>✓ إذا لم يناسبك المقاس عند الاستلام، نوفر لك استبدالاً سلساً بمقاس آخر.</p>
+          <p>لطلب الاستبدال أو لأي استفسار، تواصل معنا عبر واتساب أو اتصل بنا مباشرة: <a href="tel:+213561232801" dir="ltr">0561 23 28 01</a></p>
         </div>
       </div>
     </section>
@@ -626,6 +655,7 @@
       <div class="footer-links">
         <h4>خدمة الزبائن</h4>
         <button type="button" class="footer-link-btn" id="footerTrackBtn">تتبع حالة الطلب</button>
+        <a href="tel:+213561232801" dir="ltr">اتصل بنا: 0561 23 28 01</a>
         <a href="https://wa.me/213561232801?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B4%D9%83%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D8%AA%D9%88%D9%8A%D8%A9%20%E2%80%94%20SOLD%20DZ" id="footerWhatsappLink" target="_blank" rel="noopener">تواصل عبر واتساب</a>
       </div>
     </div>
