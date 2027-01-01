@@ -370,7 +370,6 @@
                 <strong class="price-current">${formatDzd(prod.price)}</strong>
                 <del class="price-old">${formatDzd(prod.oldPrice)}</del>
               </div>
-              <div class="rating-inline"><span>★</span> ${prod.rating} (${prod.reviewsCount})</div>
             </div>
 
             <div class="product-actions">
@@ -957,13 +956,12 @@
         communeSelect.innerHTML = `<option value="">-- اختر الولاية أولاً --</option>`;
         communeInput.value = '';
         communeInput.hidden = true;
-        if (feePill) feePill.hidden = true;
+        if (feePill) feePill.textContent = '🚚 اختر الولاية لعرض سعر التوصيل';
         return;
       }
       const w = CATALOG.wilayas.find((x) => x.code === code);
       if (w && feePill) {
         feePill.textContent = `🚚 التوصيل: ${w.home} دج للمنزل · ${w.desk} دج للمكتب`;
-        feePill.hidden = false;
       }
       const list = (window.DZ_COMMUNES && window.DZ_COMMUNES[code]) || [];
       if (list.length === 0) {
@@ -1281,22 +1279,8 @@
     openModal('#confirmationModal');
   }
 
-  // Reviews & FAQ
+  // FAQ (reviews section is now a static trust block in index.html — no invented reviews)
   function initReviewsAndFaq() {
-    $('#reviewsGrid').innerHTML = CATALOG.reviews
-      .map(
-        (rev) => `
-        <article class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"${rev.text}"</p>
-          <div class="review-author">
-            <strong>${rev.name} — ${rev.wilaya}</strong>
-            <span>${rev.product}</span>
-          </div>
-        </article>`
-      )
-      .join('');
-
     $('#faqList').innerHTML = CATALOG.faqs
       .map(
         (item, idx) => `
